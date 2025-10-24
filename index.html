@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CineTrends - Film terbaru dan trending dari seluruh dunia. Update otomatis setiap hari dengan data dari TheMovieDB.">
+  <meta property="og:title" content="CineTrends - Film Terbaru & Trending" />
+  <meta property="og:description" content="Temukan film terbaru, rating, dan informasi lengkap dari seluruh dunia." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://image.tmdb.org/t/p/w500/8eCIrN9FkF9T9PYnDq1PzFqFQ6z.jpg" />
+  <title>CineTrends - Film Terbaru & Trending</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Movie",
+    "name": "CineTrends - Film Trending",
+    "description": "Film terbaru dan trending dari seluruh dunia. Data otomatis dari TheMovieDB.",
+    "publisher": { "@type": "Organization", "name": "CineTrends" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>🎬 CineTrends</h1>
+    <nav>
+      <a href="index.html" class="active">Beranda</a>
+      <a href="about.html">Tentang</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h2>Film Trending Minggu Ini</h2>
+    <p>Update otomatis langsung dari TheMovieDB API</p>
+  </div>
+
+  <!-- Popunder Script -->
+  <script>console.log("<script type='text/javascript' src='//domicilesweetheart.com/a9/78/55/a978553364827b7e7c6995bb322f2fe9.js'></script></script>
+
+  <!-- Native Banner -->
+  <div class="ad-banner">
+    <iframe src="<script async="async" data-cfasync="false" src="//domicilesweetheart.com/71cb07bda99f18721c034f9cefd38a56/invoke.js"></script>
+<div id="container-71cb07bda99f18721c034f9cefd38a56"></div>" title="<script async="async" data-cfasync="false" src="//domicilesweetheart.com/71cb07bda99f18721c034f9cefd38a56/invoke.js"></script>
+<div id="container-71cb07bda99f18721c034f9cefd38a56"></div>"></iframe>
+  </div>
+
+  <main id="movie-container">
+    <p>Memuat film trending...</p>
+  </main>
+
+  <div class="cta">
+    <a href="https://domicilesweetheart.com/tze6fpzg8?key=240aa2c9821f3de8a37977ad89762db6" target="_blank">🎥 Penawaran Spesial Film</a>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 CineTrends | Semua hak cipta dilindungi</p>
+  </footer>
+
+  <script>
+    const API_KEY = "68fbf0d497513";
+    const API_URL = `https://api.themoviedb.org/3/trending/movie/week?api_key=${API_KEY}`;
+    async function getMovies() {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      const container = document.getElementById("movie-container");
+      container.innerHTML = "";
+      data.results.forEach(movie => {
+        const el = document.createElement("div");
+        el.classList.add("movie");
+        el.innerHTML = `
+          <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="${movie.title}" />
+          <div class="movie-info">
+            <h3>${movie.title}</h3>
+            <p>⭐ ${movie.vote_average.toFixed(1)} | Tahun: ${movie.release_date?.slice(0,4)}</p>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+    getMovies().catch(()=>{document.getElementById("movie-container").innerHTML="<p>Gagal memuat film.</p>";});
+  </script>
+</body>
+</html>
